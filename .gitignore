@@ -1,0 +1,16 @@
+# secrets (only .env.example is committed)
+.env
+*.env
+!.env.example
+
+# local data
+*.db
+*.sqlite
+*.sqlite3
+
+# build output
+/bin/
+/accounts
+
+# editor
+.vscode/
