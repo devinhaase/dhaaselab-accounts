@@ -157,3 +157,13 @@ func DeleteUser(conn *ldap.Conn, dn string) error {
 	}
 	return nil
 }
+
+// RemoveFromGroup removes a user from a group.
+func RemoveFromGroup(conn *ldap.Conn, groupDN, userDN string) error {
+	req := ldap.NewModifyRequest(groupDN, nil)
+	req.Delete("member", []string{userDN})
+	if err := conn.Modify(req); err != nil {
+		return fmt.Errorf("remove %s from %s: %w", userDN, groupDN, err)
+	}
+	return nil
+}
